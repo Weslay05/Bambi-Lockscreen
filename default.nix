@@ -8,7 +8,7 @@ let
       #pkgs.kdePackages.qtlocation
       #pkgs.kdePackages.syntax-highlighting
       #pkgs.gsettings-desktop-schemas
-      pkgs.qt6.qtbase
+      #pkgs.qt6.qtbase
       #pkgs.qt6.qtdeclarative
       #pkgs.qt6.qt5compat
       #pkgs.qt6.qtimageformats
@@ -34,6 +34,8 @@ let
   #};
   runtimeDeps = [
     qs
+
+    pkgs.pam # For Authentification
 
     ### fonts
     # pkgs.noto-fonts-emoji-blob-bin
@@ -100,8 +102,8 @@ stdenvNoCC.mkDerivation {
   propagatedBuildInputs = runtimeDeps;
 
   installPhase = ''
-    mkdir -p "$out/shell"/
-    cp -r ./shell/. "$out"/shell/
+    mkdir -p "$out/shell"
+    cp -r ./shell/. "$out"/shell
 
     makeWrapper "${qs}/bin/qs" \
       $out/bin/bambi-lock \

@@ -1,14 +1,23 @@
-import QtQuick 2.15
+import QtQuick
+import Quickshell
+import Quickshell.Wayland
 
-Rectangle {
-    implicitWidth: 640
-    implicitHeight: 480
-    color: "black"
+import "./src" as Main
 
-    Timer {
-        interval: 1000
-        running: true
-        repeat: false
-        onTriggered: Qt.quit()
+ShellRoot {
+  WlSessionLock {
+    id: sessionLock
+
+    WlSessionLockSurface {
+      Main.Surface {
+        onAuthenticated: {
+          sessionLock.locked = false
+        }
+      }
     }
+
+    Component.onCompleted: {
+      locked = true
+    }
+  }
 }
