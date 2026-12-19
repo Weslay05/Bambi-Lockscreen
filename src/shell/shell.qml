@@ -8,16 +8,18 @@ ShellRoot {
   WlSessionLock {
     id: sessionLock
 
+    Component.onCompleted: {
+      locked = true
+    }
+
     WlSessionLockSurface {
       Main.Surface {
         onAuthenticated: {
           sessionLock.locked = false
+          Qt.quit()
         }
       }
     }
 
-    Component.onCompleted: {
-      locked = true
-    }
   }
 }

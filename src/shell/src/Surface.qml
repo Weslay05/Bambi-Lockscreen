@@ -11,6 +11,12 @@ Rectangle {
 	anchors.fill: parent
 	color: "#1e1e2e"
 
+	MouseArea {
+		anchors.fill: parent
+		cursorShape: Qt.BlankCursor
+		acceptedButtons: Qt.NoButton
+	}
+
 	Service.Pam {
 		id: auth
 
