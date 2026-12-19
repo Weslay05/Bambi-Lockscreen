@@ -18,7 +18,10 @@
       
       homeManagerModules.default = {
         imports = [ ./home-module.nix ];
-        _module.args.self = self;
+      };
+
+      nixosModules.default = {
+        imports = [ ./nixos-module.nix ];
       };
     };
 }

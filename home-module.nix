@@ -1,13 +1,12 @@
 { self, config, lib, pkgs, ... }:
 
 let
-  cfg = config.programs.bambi-qml-lockscreen;
-  package = self.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  cfg = config.programs.bambi-lockscreen;
 in {
-  options.programs.bambi-qml-lockscreen.enable =
+  options.programs.bambi-lockscreen.enable =
     lib.mkEnableOption "Bambi QML Lockscreen";
 
   config = lib.mkIf cfg.enable {
-    home.packages = [ package ];    
+    home.packages = [ cfg.package ];    
   };
 }
